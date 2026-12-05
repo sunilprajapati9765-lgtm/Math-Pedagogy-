@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>गणित शिक्षाशास्त्र - ऑनलाइन टेस्ट (Auto Resume)</title>
+    <title>गणित शिक्षाशास्त्र - ऑनलाइन टेस्ट</title>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Roboto,sans-serif; }
         body {
@@ -11,154 +11,162 @@
             min-height:100vh; display:flex; justify-content:center; align-items:center; padding:16px;
         }
         .app-container {
-            width:100%; max-width:1000px; background:rgba(255,255,255,0.75);
-            backdrop-filter:blur(10px); border-radius:42px;
-            box-shadow:0 25px 50px -10px rgba(0,20,40,0.25),0 0 0 1px rgba(255,255,255,0.5) inset;
-            padding:24px 28px; transition:all .2s;
+            width:100%; max-width:1000px; background:rgba(255,255,255,0.85);
+            backdrop-filter:blur(10px); border-radius:32px;
+            box-shadow:0 25px 50px -10px rgba(0,20,40,0.25);
+            padding:24px 28px;
         }
         h1,h2 { font-weight:600; color:#1e2b3c; }
         h1 {
-            font-size:1.9rem; letter-spacing:-0.02em; display:flex; align-items:center; gap:10px;
+            font-size:1.8rem; display:flex; align-items:center; gap:10px;
             border-bottom:3px solid #3a7bd5; padding-bottom:12px; margin-bottom:20px;
+            flex-wrap:wrap;
         }
         h1 small {
-            font-size:0.9rem; font-weight:400; color:#4a5e7a; margin-left:auto;
+            font-size:0.85rem; font-weight:400; color:#4a5e7a; margin-left:auto;
             background:#d9e2f0; padding:6px 14px; border-radius:40px;
         }
         .screen { display:none; }
         .screen.active { display:block; animation:fade .3s ease; }
         @keyframes fade { from{opacity:.3;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         .start-card {
-            background:white; border-radius:32px; padding:32px 28px;
+            background:white; border-radius:24px; padding:32px 28px;
             box-shadow:0 10px 30px -5px rgba(0,0,0,.1); text-align:center;
         }
-        .start-card > p.main-sub { color:#2c3e50; font-size:1.1rem; margin-bottom:24px; }
         .btn {
             background:#3a7bd5; border:none; color:white; font-weight:600; font-size:1rem;
-            padding:14px 36px; border-radius:60px; cursor:pointer;
+            padding:14px 32px; border-radius:60px; cursor:pointer;
             box-shadow:0 12px 20px -8px rgba(58,123,213,.4);
             transition:all .2s; display:inline-flex; align-items:center; justify-content:center;
-            gap:8px; letter-spacing:.3px; border:1px solid rgba(255,255,255,.2);
+            gap:8px; letter-spacing:.3px; border:none;
         }
         .btn:hover { background:#2a5fc0; transform:scale(1.02); }
-        .btn-outline { background:transparent; color:#3a7bd5; border:2px solid #3a7bd5; box-shadow:none; padding:12px 28px; }
-        .btn-outline:hover { background:#eef3fd; transform:scale(1.01); }
+        .btn-outline { background:transparent; color:#3a7bd5; border:2px solid #3a7bd5; box-shadow:none; }
+        .btn-outline:hover { background:#eef3fd; }
         .btn-sm { padding:8px 20px; font-size:.9rem; }
-        .btn-success { background:#2e9e4f; box-shadow:0 12px 20px -8px rgba(46,158,79,.4); }
+        .btn-success { background:#2e9e4f; }
         .btn-success:hover { background:#248a40; }
+        .btn-danger { background:#e74c3c; }
+        .btn-danger:hover { background:#c0392b; }
         .pin-input {
             width:160px; padding:14px 16px; font-size:1.3rem; text-align:center;
             letter-spacing:8px; border:2px solid #cbd5e0; border-radius:60px;
             margin:20px auto 10px; display:block; font-weight:600; color:#1e2b3c;
-            background:#f9fcff; transition:.2s;
         }
         .pin-input:focus { border-color:#3a7bd5; outline:none; box-shadow:0 0 0 4px rgba(58,123,213,.2); }
         .error-msg { color:#c0392b; font-size:.9rem; margin:6px 0 0; min-height:22px; }
-
-        /* Resume card */
         .resume-card {
             background: linear-gradient(135deg,#e7f1ff 0%,#f2f8ff 100%);
-            border:2px solid #3a7bd5;
-            border-radius:24px;
-            padding:24px 22px;
-            margin-bottom:24px;
-            text-align:left;
-            box-shadow:0 8px 20px -8px rgba(58,123,213,.25);
+            border:2px solid #3a7bd5; border-radius:20px; padding:24px 22px;
+            margin-bottom:24px; text-align:left;
         }
-        .resume-card .resume-title {
-            display:flex; align-items:center; gap:10px;
-            font-weight:700; color:#1e3a6b; font-size:1.15rem; margin-bottom:10px;
+        .resume-title { display:flex; align-items:center; gap:10px;
+            font-weight:700; color:#1e3a6b; font-size:1.15rem; margin-bottom:10px; }
+        .resume-info {
+            color:#2c3e50; font-size:.95rem; line-height:1.7;
+            background:rgba(255,255,255,.7); border-radius:12px; padding:12px 16px; margin-bottom:18px;
         }
-        .resume-card .resume-info {
-            color:#2c3e50; font-size:.95rem; line-height:1.6;
-            background:rgba(255,255,255,.7);
-            border-radius:14px; padding:12px 16px; margin-bottom:18px;
-        }
-        .resume-card .resume-info strong { color:#1e3a6b; }
-        .resume-actions {
-            display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
-        }
-
+        .resume-actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
         .test-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:12px; }
         .progress-badge { background:#e2eaf8; border-radius:40px; padding:6px 20px; font-weight:500; color:#1e3a6b; font-size:.95rem; }
         .q-counter { font-weight:600; background:#1e2b3c; color:white; padding:4px 18px; border-radius:40px; font-size:.95rem; }
         .resume-badge { background:#fff3cd; color:#856404; padding:6px 16px; border-radius:40px; font-size:.85rem; font-weight:600; }
         .question-text {
-            font-size:1.25rem; font-weight:500; color:#0b1a2b; background:#f0f5fe;
-            padding:20px 22px; border-radius:24px; margin:16px 0 20px; line-height:1.5;
+            font-size:1.15rem; font-weight:500; color:#0b1a2b; background:#f0f5fe;
+            padding:20px 22px; border-radius:20px; margin:16px 0 20px; line-height:1.6;
             border-left:8px solid #3a7bd5;
         }
-        .options { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+        .options { display:flex; flex-direction:column; gap:12px; margin-bottom:24px; }
         .option-item {
-            background:white; border:2px solid #dbe4f0; border-radius:20px; padding:16px 22px;
-            font-size:1.05rem; cursor:pointer; transition:.15s; display:flex; align-items:center;
-            gap:16px; color:#1e2b3c;
+            background:white; border:2px solid #dbe4f0; border-radius:16px; padding:16px 20px;
+            font-size:1rem; cursor:pointer; transition:.15s; display:flex; align-items:center; gap:14px;
         }
         .option-item:hover { border-color:#3a7bd5; background:#f6faff; }
         .option-item.selected { border-color:#2a5fc0; background:#e2edff; box-shadow:0 0 0 2px #3a7bd5 inset; font-weight:500; }
-        .option-prefix { font-weight:700; color:#3a7bd5; min-width:28px; font-size:1.1rem; }
-        .nav-buttons { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; }
+        .option-prefix { font-weight:700; color:#3a7bd5; min-width:24px; font-size:1.05rem; }
+        .nav-buttons { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
         .nav-left,.nav-right { display:flex; gap:10px; flex-wrap:wrap; }
-        .result-card { background:white; border-radius:32px; padding:28px; text-align:center; }
-        .score-big { font-size:3.8rem; font-weight:800; color:#1e3a6b; line-height:1; }
+        .result-card { background:white; border-radius:24px; padding:32px; text-align:center; }
+        .score-big { font-size:4rem; font-weight:800; color:#1e3a6b; line-height:1; }
         .score-label { font-size:1rem; color:#59748f; margin-bottom:20px; }
-        .teacher-panel { background:white; border-radius:32px; padding:24px; max-height:70vh; overflow-y:auto; box-shadow:0 8px 18px rgba(0,0,0,.05); }
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:20px 0; }
+        .stat-box { background:#f0f5fe; border-radius:14px; padding:16px; text-align:center; }
+        .stat-box .num { font-size:1.8rem; font-weight:700; color:#1e3a6b; }
+        .stat-box .lbl { font-size:.8rem; color:#59748f; margin-top:4px; }
+        .teacher-panel { background:white; border-radius:20px; padding:24px; max-height:70vh; overflow-y:auto; }
         .solution-item { border-bottom:1px solid #e2eaf2; padding:16px 0; }
-        .solution-q { font-weight:600; color:#1e2b3c; margin-bottom:8px; }
-        .solution-ans { background:#eef6ee; border-radius:12px; padding:12px 16px; color:#1e5b2b; margin-top:8px; border-left:6px solid #2e9e4f; }
-        .solution-text { color:#2d4055; margin-top:8px; font-size:.95rem; line-height:1.5; background:#f8fafd; padding:12px 16px; border-radius:12px; }
+        .solution-q { font-weight:600; color:#1e2b3c; margin-bottom:8px; line-height:1.5; }
+        .solution-ans { background:#eef6ee; border-radius:10px; padding:10px 14px; color:#1e5b2b; margin-top:8px; border-left:5px solid #2e9e4f; font-weight:500; }
+        .solution-text { color:#2d4055; margin-top:8px; font-size:.9rem; line-height:1.6; background:#f8fafd; padding:10px 14px; border-radius:10px; }
+        .solution-user { background:#fff8e6; border-radius:10px; padding:10px 14px; color:#7a5b00; margin-top:8px; border-left:5px solid #f0c36d; font-size:.9rem; }
         .teacher-actions { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
-        .hidden { display:none; }
-        .small-note { font-size:.85rem; color:#5a6f88; }
+        .hidden { display:none !important; }
+        .small-note { font-size:.85rem; color:#5a6f88; margin-top:16px; }
         .save-indicator {
             position:fixed; bottom:20px; right:20px; background:#2e9e4f; color:white;
             padding:8px 18px; border-radius:40px; font-size:.85rem; font-weight:600;
             opacity:0; transition:opacity .4s; z-index:9999; pointer-events:none;
         }
         .save-indicator.show { opacity:1; }
+        .filter-bar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+        .filter-btn { background:#eef3fd; color:#3a7bd5; border:2px solid transparent; padding:8px 18px;
+            border-radius:40px; cursor:pointer; font-weight:600; font-size:.85rem; transition:.2s; }
+        .filter-btn.active { background:#3a7bd5; color:white; }
+        
+        .result-code-box {
+            background: #1e2b3c; color: #fff; padding: 16px; border-radius: 12px;
+            margin: 20px 0; text-align: center; border: 2px dashed #3a7bd5;
+        }
+        .result-code { font-size: 1.8rem; font-weight: 800; letter-spacing: 3px; color: #4cd137; margin-top: 5px;}
+        
+        @media (max-width:600px) {
+            .app-container { padding:18px 14px; border-radius:20px; }
+            h1 { font-size:1.4rem; }
+            .question-text { font-size:1rem; padding:16px; }
+            .score-big { font-size:3rem; }
+        }
     </style>
 </head>
 <body>
 <div class="app-container" id="appContainer">
-    <!-- ================= SCREEN 1: START / LOGIN ================= -->
+
+    <!-- ================= SCREEN 1: START ================= -->
     <div id="screenStart" class="screen active">
         <h1>📐 गणित शिक्षाशास्त्र <small>116 प्रश्न</small></h1>
         <div class="start-card">
-            <p class="main-sub">सुरक्षित टेस्ट पोर्टल · Auto-Save &amp; Resume</p>
+            <p style="color:#2c3e50; font-size:1.05rem; margin-bottom:24px;">
+                सुरक्षित टेस्ट पोर्टल · Auto-Save · Result Code
+            </p>
 
-            <!-- === RESUME CARD: only shown when saved progress exists === -->
             <div id="resumeCard" class="resume-card hidden">
                 <div class="resume-title">♻️ अधूरा टेस्ट मिला!</div>
-                <div class="resume-info" id="resumeInfo">
-                    आपका पिछला टेस्ट सुरक्षित है। जहाँ छोड़ा था, वहीं से जारी रखें।
-                </div>
+                <div class="resume-info" id="resumeInfo"></div>
                 <div class="resume-actions">
                     <button class="btn btn-success" id="resumeTestBtn">▶️ वहीं से जारी रखें</button>
-                    <button class="btn-outline btn" id="discardResumeBtn">🔄 नया टेस्ट शुरू करें</button>
+                    <button class="btn-outline btn" id="discardResumeBtn">🔄 नया टेस्ट</button>
                 </div>
             </div>
 
-            <!-- === FRESH START BUTTONS: only shown when no saved progress === -->
             <div id="freshStartBox">
                 <div style="display:flex; flex-direction:column; gap:16px; align-items:center;">
                     <button class="btn" id="startTestBtn">📝 छात्र के रूप में टेस्ट शुरू करें</button>
-                    <button class="btn-outline btn" id="showTeacherLoginBtn">🔐 शिक्षक लॉगिन (पिन)</button>
+                    <button class="btn-outline btn" id="showTeacherLoginBtn">🔐 शिक्षक लॉगिन</button>
                 </div>
             </div>
 
-            <!-- Teacher login box (always available via pin button in resume card too) -->
-            <div id="teacherLoginBox" class="hidden" style="margin-top:28px;">
-                <input type="password" id="teacherPinInput" class="pin-input" placeholder="••••" maxlength="4" inputmode="numeric">
+            <div id="teacherLoginTriggerWrap" class="hidden" style="margin-top:20px;">
+                <button class="btn-outline btn btn-sm" id="showTeacherLoginBtn2">🔐 शिक्षक लॉगिन</button>
+            </div>
+
+            <div id="teacherLoginBox" class="hidden" style="margin-top:24px;">
+                <p style="color:#2c3e50; font-size:.95rem; margin-bottom:4px;">शिक्षक पिन दर्ज करें</p>
+                <input type="password" id="teacherPinInput" class="pin-input" placeholder="••••" maxlength="6" inputmode="numeric">
                 <div id="pinError" class="error-msg"></div>
                 <button class="btn btn-sm" id="verifyPinBtn">सत्यापित करें</button>
+                <button class="btn-outline btn btn-sm" id="cancelTeacherLogin" style="margin-left:8px;">रद्द</button>
             </div>
 
-            <!-- Teacher login button visible also in resume mode -->
-            <div id="teacherLoginTriggerWrap" class="hidden" style="margin-top:20px; text-align:center;">
-                <button class="btn-outline btn btn-sm" id="showTeacherLoginBtn2">🔐 शिक्षक लॉगिन (पिन)</button>
-            </div>
-
-            <p class="small-note" style="margin-top:24px;">शिक्षक पिन: 1234</p>
+            <p class="small-note">शिक्षक पिन: <b>2032</b></p>
         </div>
     </div>
 
@@ -168,14 +176,14 @@
             <div class="q-counter" id="qCounter">प्रश्न 1 / 116</div>
             <div class="progress-badge" id="progressBadge">उत्तर: 0</div>
             <div id="resumeBadge" class="resume-badge hidden">♻️ Resumed</div>
-            <button class="btn-outline btn-sm" id="logoutTestBtn">🚪 बाहर</button>
+            <button class="btn-outline btn btn-sm" id="logoutTestBtn">🚪 बाहर</button>
         </div>
         <div class="question-text" id="questionText"></div>
         <div class="options" id="optionsContainer"></div>
         <div class="nav-buttons">
             <div class="nav-left">
-                <button class="btn-outline btn-sm" id="prevBtn" disabled>← पिछला</button>
-                <button class="btn-outline btn-sm" id="nextBtn">अगला →</button>
+                <button class="btn-outline btn btn-sm" id="prevBtn">← पिछला</button>
+                <button class="btn-outline btn btn-sm" id="nextBtn">अगला →</button>
             </div>
             <div class="nav-right">
                 <button class="btn btn-sm" id="finishTestBtn">✅ टेस्ट समाप्त करें</button>
@@ -189,7 +197,19 @@
             <h2 style="margin-bottom:14px;">📊 आपका परिणाम</h2>
             <div class="score-big" id="scoreBig">0</div>
             <div class="score-label" id="scoreLabel">/ 116</div>
-            <p style="color:#2c3e50; margin:20px 0 10px;">उत्तर सही किए गए प्रश्न</p>
+            <div class="stats-grid">
+                <div class="stat-box"><div class="num" id="statCorrect">0</div><div class="lbl">सही</div></div>
+                <div class="stat-box"><div class="num" id="statWrong">0</div><div class="lbl">गलत</div></div>
+                <div class="stat-box"><div class="num" id="statUnanswered">0</div><div class="lbl">अनुत्तरित</div></div>
+                <div class="stat-box"><div class="num" id="statPercent">0%</div><div class="lbl">प्रतिशत</div></div>
+            </div>
+            
+            <div class="result-code-box">
+                <p style="font-size: 0.9rem; color: #cbd5e0;">यह कोड शिक्षक को भेजें:</p>
+                <div class="result-code" id="resultCodeText">---</div>
+                <button class="btn btn-sm btn-outline" style="margin-top: 10px; color: white; border-color: white;" onclick="copyResultCode()">📋 कोड कॉपी करें</button>
+            </div>
+
             <button class="btn" id="backToStartFromResult">🏠 मुख्य स्क्रीन</button>
         </div>
     </div>
@@ -197,371 +217,53 @@
     <!-- ================= SCREEN 4: TEACHER PANEL ================= -->
     <div id="screenTeacher" class="screen">
         <div class="teacher-actions">
-            <h2>📋 विस्तृत समाधान (शिक्षक)</h2>
-            <button class="btn-outline btn-sm" id="backFromTeacher">← वापस</button>
+            <h2>📋 शिक्षक विश्लेषण</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-outline btn btn-sm" id="backFromTeacher">← वापस</button>
+                <button class="btn btn-danger btn-sm" id="logoutTeacherBtn">🔒 लॉगआउट</button>
+            </div>
+        </div>
+        
+        <div style="background: #f0f5fe; padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+            <h3 style="font-size: 1rem; margin-bottom: 8px; color: #1e3a6b;">स्टूडेंट का रिजल्ट चेक करें</h3>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="searchCodeInput" placeholder="Result Code डालें (जैसे: MATH-XXXXX)" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e0; outline: none;">
+                <button class="btn btn-sm" id="searchCodeBtn">सर्च करें</button>
+            </div>
+            <p id="searchError" style="color: red; font-size: 0.85rem; margin-top: 5px;"></p>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="all">सभी (116)</button>
+            <button class="filter-btn" data-filter="answered">उत्तरित</button>
+            <button class="filter-btn" data-filter="unanswered">अनुत्तरित</button>
+            <button class="filter-btn" data-filter="correct">सही</button>
+            <button class="filter-btn" data-filter="wrong">गलत</button>
         </div>
         <div class="teacher-panel" id="teacherSolutions"></div>
     </div>
 </div>
-<div id="saveIndicator" class="save-indicator">💾 प्रगति सुरक्षित</div>
+<div id="saveIndicator" class="save-indicator">💾 सुरक्षित</div>
 
 <script>
-    // ======================= QUESTIONS DATA =======================
+    // ======================= QUESTIONS DATA (1-116) =======================
     const questionsData = [
         { q: "विद्यार्थियों को चित्रलेख पढ़ाने का मुख्य उद्देश्य है :", opts: ["रुचिपूर्ण तरीके से आंकड़ों को निरूपित करना", "विद्यार्थियों में ड्राइंग कौशल विकसित करना", "कक्षा में विद्यार्थियों के खाली समय का उपयोग करना", "विद्यार्थियों को कक्षा के क्रियाकलापों में शामिल करना"], ans: 1, sol: "चित्रलेख का मुख्य उद्देश्य आंकड़ों को रोचक और सरल तरीके से निरूपित करना है।" },
         { q: "गणित पढ़ाने की समस्या-समाधान विधि में निम्नलिखित में से कौन सा/से चरण शामिल है/हैं ? (a) गणितीय समस्याओं को प्रस्तुत करना और समाधान के चरणों का निर्देश देना। (b) विद्यार्थियों की वर्तमान समझ के आधार पर एक कार्य का सृजन करें। (c) दैनिक जीवन की समस्याओं को प्रस्तुत करना और उनमें निहित गणित को समझने में विद्यार्थियों की सहायता करना। (d) शिक्षार्थियों को सक्रिय रूप से समस्याओं के समाधान खोजने में भाग लेने और समाधान को उचित सिद्ध करने के अवसर देना।", opts: ["(c) और (d)", "(b), (c) और (d)", "केवल (a)", "केवल (d)"], ans: 2, sol: "समस्या-समाधान विधि में (b), (c) और (d) चरण शामिल हैं; (a) निर्देशात्मक है।" },
         { q: "राष्ट्रीय पाठ्यचर्या रूपरेखा 2005 के अनुसार, गणित के पाठ्यक्रम में सबसे महत्वपूर्ण गणितीय प्रक्रियाओं को शामिल करना चाहिए, जो हैं :", opts: ["तीव्रता से मानसिक गणना करना", "समस्या समाधान की प्रक्रियाओं का शिक्षण और अधिगम", "समस्या समाधान में सूत्रों और गुणन सारणियों का स्मरण और अनुप्रयोग करना", "अनुमान, सन्निकटन और दिक्स्थान संबंधी विवेचन का उपयोग करके समस्या समाधान करना"], ans: 4, sol: "NCF 2005 अनुमान, सन्निकटन और दिक्स्थान संबंधी विवेचन पर बल देता है।" },
-        { q: "सुश्री राजलक्ष्मी, प्राथमिक कक्षा की गणित की एक शिक्षिका, स्थानीय मान की अवधारणा के शिक्षण के लिए विभिन्न प्रकार की ठोस वस्तुएँ जैसे माचिस की तीलियों के बंडल, आईसक्रीम की डंडियाँ, रंग-बिरंगे बटन, आधारभूत (बेस) 10 के ब्लॉक्स इत्यादि अपनी कक्षा में लेकर आती हैं। निम्नलिखित में से जोल्टन पी. डीन्स के सिद्धांत के किस नियम का उपयोग उनके द्वारा किया जा रहा है?", opts: ["बोधात्मक (प्रत्यक्षज्ञानात्मक) परिवर्तिता नियम", "गणितीय परिवर्तिता नियम", "गतिशील नियम", "दृश्यमापिता नियम"], ans: 1, sol: "जोल्टन डीन्स का बोधात्मक परिवर्तिता नियम: एक ही अवधारणा को विभिन्न ठोस सामग्री से समझाना।" },
-        { q: "गणित की कक्षा में विद्यार्थियों द्वारा की गई त्रुटियों के बारे में निम्नलिखित में से कौन सा कथन सबसे कम उपयुक्त है ?", opts: ["वे दोहराई जा सकती हैं।", "वे नैदानिक परीक्षा द्वारा पहचानी जा सकती हैं।", "वे बार-बार हो सकती हैं यदि उनकी पहचान न की जाए।", "उनका वर्णन किया जा सकता है परन्तु विश्लेषण नहीं किया जा सकता।"], ans: 4, sol: "त्रुटियों का विश्लेषण भी किया जा सकता है; यह कथन गलत है।" },
-        { q: "निपुण भारत मिशन के अनुसार राज्य _____ वर्ष के अन्त तक ग्रेड III तक मूलभूत अंकज्ञान प्राप्त करना सुनिश्चित करेंगे।", opts: ["2029-30", "2026-27", "2027-28", "2024-25"], ans: 2, sol: "निपुण भारत मिशन का लक्ष्य 2026-27 तक ग्रेड III में मूलभूत अंकज्ञान सुनिश्चित करना है।" },
-        { q: "गणित में कम्प्यूटेशनल कौशल को बढाया जा सकता है।", opts: ["अवधारणाओं और क्रियाकलापों को स्पष्ट करके अधिक अभ्यास पर बल देने के द्वारा", "केवल कलन विधि का वर्णन करके", "क्रियाकलापों का संचालन करके", "अवधारणात्मक ज्ञान देने से"], ans: 1, sol: "स्पष्ट अवधारणा और अभ्यास से कम्प्यूटेशनल कौशल बढ़ता है।" },
-        { q: "प्राथमिक विद्यालयी स्तर पर गणित में आकलन का कौन-सा एक सबसे महत्वपूर्ण उद्देश्य है?", opts: ["भविष्य के गणितज्ञों को पहचानना", "शिक्षार्थी के बद्धि स्तर का निर्धारण करना", "अधिगम में रह गई महत्वपूर्ण कमियों का पता लगाना और उसके अनुसार शिक्षाशास्त्र में संशोधन करना", "माध्यमिक और उच्च विद्यालय के गणित के लिए शिक्षार्थियों को तैयार करना"], ans: 3, sol: "आकलन का मुख्य उद्देश्य अधिगम की कमियों को पहचानकर शिक्षण में सुधार करना है।" },
-        { q: "निम्नलिखित में कौन-सी गतिविधि, आँकड़ों के प्रबंधन के चार स्तरों, यानि कि, आँकड़े एकत्रित करना, संगठित करना, निरूपित करना और प्रतिपादित करना, को सबसे उपयुक्त रूप से दर्शाती है?", opts: ["विद्यार्थियों को अपने पसंदीदा कार्टन का नाम लिखने के लिए कहना।", "यह आँकड़ें एकत्रित करना कि विद्यार्थी स्कूल कैसे जाते हैं और फिर विद्यार्थियों द्वारा इस्तेमाल किए जाने वाले यातायात के विभिन्न साधनों की तुलना करना।", "विद्यार्थियों से उनके पसंदीदा खाने की सूची बनाने को कहना।", "विद्यार्थियों को एक कैलेण्डर पर अपनी जन्म तिथि को चिह्नित करने के लिए कहना।"], ans: 2, sol: "यह विकल्प आँकड़े एकत्र, संगठित, निरूपित और प्रतिपादित सभी को दर्शाता है।" },
-        { q: "निम्नलिखित में से कौन सा एक सृजनात्मक चिंतन पर आधारित कार्य का उदाहरण है जो ग्रेड 5 के विद्यार्थियों को दिया जा सकता है ?", opts: ["कॉलम जोड़ द्वारा 415 और 237 जोड़ें", "सूत्र की सहायता से आयत का क्षेत्रफल ज्ञात कीजिए", "एक आयत जिसकी लम्बाई उसकी चौड़ाई से आधी है, उसका क्षेत्रफल ज्ञात कीजिए", "7 का पहाड़ा लिखिए"], ans: 3, sol: "यहाँ स्वयं चरों के बीच संबंध स्थापित करना है, जो सृजनात्मक चिंतन को प्रोत्साहित करता है।" },
-        { q: "निम्नलिखित में से कौन-सा गणित में मूलभूत स्तर पर अधिगम प्रतिफलों के लिए सबसे कम उपयुक्त है?", opts: ["मुख्य रूप से योगात्मक आकलन का उपयोग प्रत्येक स्तर पर विकसित कौशलों या अवधारणाओं का आकलन करने के लिए किया जाता है।", "स्पष्ट और मापने योग्य अधिगम के प्रतिफलों को परिभाषित किया गया है जो योग्यता अधिग्रहण के रास्ते हैं।", "अधिगम प्रतिफलों को सशक्त करने के लिए दैनिक जीवन से संबंधित गतिविधियाँ बनाना।", "बच्चे वर्तमान स्तर पर प्रवीणता के एक निश्चित स्तर को प्राप्त करने पर ही अधिगम के प्रतिफलों के अगले स्तर पर आगे बढ़ते हैं।"], ans: 1, sol: "मूलभूत स्तर पर केवल योगात्मक आकलन उपयुक्त नहीं; सतत आकलन आवश्यक है।" },
-        { q: "निम्नलिखित में से कौन-सा कथन प्राथमिक कक्षाओं के गणित के पाठ्यक्रम के बारे में सबसे कम उपयुक्त है ?", opts: ["यह आनन्ददायक और स्थिर होना चाहिए।", "इसे गणित में सम्बन्धों को बनाने में मदद करनी चाहिए।", "इसे संबंधपरक समझ को बढाना चाहिए।", "यह प्रकृति में गतिशील और सुसंगत होना चाहिए।"], ans: 1, sol: "पाठ्यक्रम 'स्थिर' नहीं बल्कि गतिशील और सुसंगत होना चाहिए।" },
-        { q: "निम्नलिखित में से कौन सा वास्तविक जीवन की स्थिति का एक उदाहरण है जो 'भाग को समभागी संरचना' के रूप में दर्शाता है?", opts: ["50 का 10 के बराबर समूहों में विभाजन।", "एक पैकेट में 10 बिस्किट हैं। ऐसे पाँच पैकेटों में कितने बिस्किट होंगे ?", "एक पैकेट में 60 टॉफी हैं। समीर इन्हें अपने मित्रों में बाँटना चाहता है। उसके हर मित्र को कितनी टॉफी मिलेंगी?", "एक कक्षा में 30 विद्यार्थी हैं। अध्यापक 5 समूह बराबर संख्या के बनाना चाहते हैं तो प्रत्येक समूह में कितने विद्यार्थी होगें ?"], ans: 4, sol: "30 विद्यार्थियों को 5 बराबर समूहों में बाँटना 'समभागी संरचना' दर्शाता है।" },
-        { q: "गणित की अध्यापिका ने मोहन को एक आयताकार कागज़ देते हुए कहा कि इससे आप एक वर्ग बनाओ। मोहन आयताकार कागज़ को एक तरफ से मोड़कर वर्ग बना देता है। मोहन, वैन हीले की ज्यामितीय समझ के सिद्धांत के किस स्तर पर है ?", opts: ["स्तर 1 (विश्लेषण)", "स्तर 0 (दृश्यीकरण)", "स्तर 3 (निगमन)", "स्तर 2 (संबंधों की समझ)"], ans: 2, sol: "वैन हीले स्तर 0 (दृश्यीकरण) में बच्चा आकृतियों को समग्र रूप से देखता है।" },
-        { q: "किस भारतीय गणितज्ञ के कार्य को \"गेम थ्योरी\" से संबंधित किया जा सकता है ?", opts: ["ब्रह्मगुप्त", "आर्यभट्ट", "महावीर", "रामानुजन"], ans: 4, sol: "रामानुजन के कुछ कार्य गेम थ्योरी से संबंधित माने जाते हैं।" },
-        { q: "प्राथमिक कक्षा के गणित के एक शिक्षक ने अपने विद्यार्थियों को निम्नलिखित समस्या हल करने के लिए दी : “यदि एक खिलौना गाड़ी की कीमत ₹ 50 है, तो ऐसी 25 खिलौना गाड़ियों की कीमत क्या होगी ?” एक विद्यार्थी ने जवाब दिया, “दस गाड़ियाँ होंगी ₹ 500 की; बीस गाड़ियाँ होंगी ₹ 1,000 की; पाँच गाड़ियाँ होंगी ₹ 250 की; तो इसलिए कल कीमत हुई ₹ 1,250 ।” ऊपर दी गई कलनविधि में विद्यार्थी द्वारा किस स्वत:शोध प्रणाली (ह्यूरिस्टिक्स) का उपयोग किया गया है ?", opts: ["अपघटन और साहचर्य नियम", "योग का क्रमविनिमेय नियम", "अपघटन और पुनरावती समूहीकरण", "गुणन का साहचर्य नियम"], ans: 3, sol: "25 को 10+10+5 में अपघटित करके पुनरावृत्ति समूहीकरण किया गया है।" },
-        { q: "‘प्रत्येक अभाज्य संख्या के केवल दो गुणनखंड होते हैं । कक्षा VI में यह सिद्ध करने के लिए किस विधि का पालन करना सबसे उपयुक्त है ?", opts: ["निगमनात्मक विधि", "संश्लेषण विधि", "आगमनात्मक विधि", "विश्लेषण विधि"], ans: 3, sol: "अनेक उदाहरणों से सामान्य नियम निकालना आगमनात्मक विधि है।" },
-        { q: "मल्टी-बेस अंकगणित ब्लॉक (MAB) गणितीय हस्त-कौशल सामग्री का आविष्कार किसने किया, जिनका उपयोग विद्यार्थियों द्वारा संख्या बोध निर्माण, जोड़, स्थानीय मान और गिनती को समझने के लिए किया जा सकता है ?", opts: ["जोल्टन डीन्स", "वैन हील", "हंस फॉयडेंथल", "मैग्डलीन लैम्पर्ट"], ans: 1, sol: "MAB ब्लॉक्स जोल्टन डीन्स द्वारा विकसित किए गए।" },
-        { q: "एक विद्यार्थी व्यवकलन पर दी गई समस्या को निम्नलिखित तरीके से हल करता है : 604 - 86 = 524 विद्यार्थी द्वारा दिए गए समाधान के आलोक में सबसे उपयुक्त विकल्प चुनिए :", opts: ["विद्यार्थी ने योग की कलनविधि को व्यवकलन तक अति विस्तारित किया है।", "विद्यार्थी ने इकाई और दहाई दोनों स्थानों को ‘10’ की तरह पुनःसमूहित किया है।", "विद्यार्थी नहीं जानता की दो संख्याओं का व्यवकलन कैसे करना है।", "विद्यार्थी ने असावधानीवश एक त्रुटि की है।"], ans: 2, sol: "604 - 86 में इकाई और दहाई दोनों में पुनःसमूहन आवश्यक है, जिसे विद्यार्थी ने गलत किया।" },
-        { q: "‘की अनंत श्रृंखला' की खोज द्वारा की गई।", opts: ["रामानुजन", "भास्कर", "आर्यभट्ट", "महावीर"], ans: 1, sol: "रामानुजन ने अनंत श्रृंखलाओं पर कार्य किया।" },
-        { q: "निम्नलिखित में से कौन-सी व्यापक और निरंतर मूल्यांकन (CCE) के बारे में भ्रांतियाँ हैं ? (i) CCE प्राप्तांकों को ग्रेड में परिवर्तित करने के अलावा और कुछ नहीं है। (ii) बच्चों के अधिगम के आकलन के लिए शिक्षकों को प्रतिदिन गृहकार्य देना पड़ता है। (iii) यह गणित में तनाव और चिंता को कम करने में सहायक होता है। (iv) CCE में, आकलन शिक्षण और अधिगम का हिस्सा होता है।", opts: ["(iii) और (iv)", "(i), (ii) और (iii)", "(i) और (ii)", "केवल (iv)"], ans: 3, sol: "CCE के बारे में (i) और (ii) भ्रांतियाँ हैं।" },
-        { q: "मधु तर्क पूर्ण विवेचन करने लगी है और संरक्षण पर आधारित क्रियाओं को मनोगत करने लगी है । जीन पियाजे के अनुसार, मधु संज्ञानात्मक विकास की किस अवस्था पर है ?", opts: ["अमूर्त-संक्रियात्मक", "पूर्व-संक्रियात्मक", "मूर्त-संक्रियात्मक", "संवेदी-गामक"], ans: 3, sol: "संरक्षण की समझ मूर्त-संक्रियात्मक अवस्था की विशेषता है।" },
-        { q: "“यदि एक कमीज का मूल्य ₹ 800 है और दुकानदार उसे कटौती दर 16% पर बेचता है, तो उसका विक्रय मूल्य क्या होगा ?” कक्षा VI के दो विद्यार्थियों ने, इसे निम्नलिखित तरीकों से हल किया : विद्यार्थी I : विक्रय मूल्य = ₹ 800 - ₹ 800 का 16% = ₹ 800 - ₹ (80 + 48) = ₹ 800 - ₹ 128 = ₹ 672 विद्यार्थी II : विक्रय मूल्य = ₹ 800 – ₹ 800 का 16% = ₹ 800 - ₹ ((800 × 16) / 100) = ₹ 800 - ₹ 8 × 16 = ₹ 800 - ₹ 128 = ₹ 672 उपर्युक्त स्थिति के लिए निम्नलिखित में से कौन-सा सबसे उपयुक्त है ?", opts: ["विद्यार्थी I और विद्यार्थी II, दोनों द्वारा उपयोग की गई गणितीय प्रक्रियाएँ सही हैं, परन्तु विद्यार्थी I द्वारा उपयोग की गई प्रक्रिया को परीक्षा में उपयोग नहीं किया जा सकता है।", "विद्यार्थी I द्वारा उपयोग की गई गणितीय प्रक्रिया गलत है।", "विद्यार्थी I और विद्यार्थी II, दोनों द्वारा उपयोग की गई गणितीय प्रक्रियाएँ सही हैं।", "केवल विद्यार्थी II द्वारा उपयोग की गई गणितीय प्रक्रिया सही है।"], ans: 3, sol: "दोनों विधियाँ सही हैं; विद्यार्थी I ने 800 का 16% = 80+48 किया जो सही है।" },
-        { q: "निम्नलिखित में से क्या, आकलन के एक साधन के रूप में, उपाख्यानात्मक रिकॉर्ड के लिए सही नहीं है ?", opts: ["एक बच्चे की प्रगति की लिखित टिप्पणियों को संदर्भित करता है जो एक शिक्षक/शिक्षिका दैनिक आधार पर रखता/रखती है", "अनेक मनोरंजक कक्षायी घटनाओं को सम्मिलित करता है", "यह एक बच्चे के चुने हुए सर्वश्रेष्ठ कार्यों का संग्रह होता है", "एक बच्चे के जीवन में महत्त्वपूर्ण घटनाओं के अवलोकन संबंधी वर्णनात्मक रिकॉर्ड प्रदान करता है"], ans: 3, sol: "उपाख्यानात्मक रिकॉर्ड में सर्वश्रेष्ठ कार्यों का संग्रह नहीं, बल्कि घटनाओं का वर्णन होता है।" },
-        { q: "राष्ट्रीय शिक्षा नीति, 2020 (NEP 2020) पर बल नहीं देती।", opts: ["अवधारणात्मक समझ", "अनुभव-आधारित अधिगम", "क्रियाकलापों द्वारा सीखने", "रटकर याद करने"], ans: 4, sol: "NEP 2020 रटने की प्रथा के विरुद्ध है।" },
-        { q: "निम्नलिखित में से कौन-सा कथन सही नहीं है ?", opts: ["हिंदू-अरबी संख्यान (न्यूमरेशन) प्रणाली स्थानीय मान की अवधारणा पर आधारित है जो कि दस को एक 'आधार (बेस)' के रूप में उपयोग करती है।", "एक 'संख्या' और एक 'संख्यांक (न्यूमरल)' के बीच कोई अंतर नहीं होता है।", "एकैकी संगति एक संख्या-पूर्व (प्री-नंबर) अवधारणा है।", "हिंदू-अरबी संख्यान (न्यूमरेशन) प्रणाली में, सभी संख्याओं को एक परिमित अंकों के समूह द्वारा निरूपित किया जा सकता है ।"], ans: 2, sol: "संख्या और संख्यांक में अंतर होता है; संख्यांक संख्या का प्रतीक है।" },
-        { q: "प्राथमिक स्तर पर गुणन की अवधारणा का परिचय कराने की सबसे उपयुक्त कार्यनीति को पहचानिए ।", opts: ["उन्हें गुणन चिह्न से परिचित कराया जाना चाहिए।", "उन्हें प्रतिदिन कम-से-कम 10 गुणा की समस्याओं का अभ्यास करने के लिए कहा जाना चाहिए।", "बच्चों को 20 तक पहाड़े याद करने के लिए कहा जाना चाहिए।", "बच्चों को पुनरावृत्त योग के रूप में गुणन के दैनिक जीवन से संबंधित पर्याप्त उदाहरण दिए जाने चाहिए।"], ans: 4, sol: "गुणन को पुनरावृत्त योग के रूप में दैनिक जीवन से जोड़कर सिखाना सर्वोत्तम है।" },
-        { q: "निम्नलिखित में से जो कथन सही नहीं है उसे पहचानिए :", opts: ["गणित, समस्याओं को हल करने में मदद करता है।", "गणित केवल ऐल्गोरिथम का अध्ययन नहीं है।", "गणित, पैटर्न का अध्ययन है।", "अनुमान लगाना एक गणितीय कौशल नहीं है ।"], ans: 4, sol: "अनुमान लगाना एक महत्वपूर्ण गणितीय कौशल है।" },
-        { q: "निम्नलिखित में से कौन-सा प्राथमिक स्तर पर गणित शिक्षा के एक गैर-पारंपरिक दृष्टिकोण का प्रतिनिधित्व करता है ?", opts: ["यह निर्धारित तरीके से हल करने के लिए समस्याओं का एक समूह है ।", "यह शिक्षार्थियों को उच्च गणित के लिए तैयार करता है।", "यह समस्याओं को हल करने के नियमों और तरीकों के बारे में है।", "यह गणितीय वस्तुओं, आँकड़ों, दिक्स्थान रूपों और पैटर्न का बोध कराता है ।"], ans: 4, sol: "गैर-पारंपरिक दृष्टिकोण वस्तुओं, आँकड़ों, दिक्स्थान और पैटर्न पर केंद्रित है।" },
-        { q: "निम्नलिखित में से कौन-सा प्राथमिक विद्यालय की गणित कक्षा में सबसे कम वांछनीय है?", opts: ["गणितीय विचारों को सम्मिलित करती हुई वास्तविक जीवन की परिस्थितियों के साथ संबंध बनाना", "कार्यपुस्तिका से कलन-विधि आधारित प्रश्नों को हल करना", "कक्षा में समस्या समाधान पर खुली चर्चा को समाकलित करना", "कक्षा में अन्तर्दर्शीय अवधारणाओं को प्रोत्साहित करना"], ans: 2, sol: "केवल कार्यपुस्तिका से कलन-विधि आधारित प्रश्न हल करना सबसे कम वांछनीय है।" },
-        { q: "निम्नलिखित में से कौन-सा/से गणित में आकलन के सामाजिक दृष्टिकोण के संदर्भ में उपयुक्त है/हैं? A. बच्चों के स्कूल के बाहर के अनुभवों को आकलन में लाना B. मानकीकृत टेस्ट बनाना C. विभिन्न संस्कृतियों से लोक प्रचलित प्रणालियों (फोक ऐल्गोरिथम) का उपयोग करना सही विकल्प चुनिए।", opts: ["केवल B", "A और B", "केवल A", "A और C"], ans: 4, sol: "सामाजिक दृष्टिकोण में A और C उपयुक्त हैं; B (मानकीकृत टेस्ट) नहीं।" },
-        { q: "निम्नलिखित में से कौन-सा गणित में संदर्भात्मक समस्याओं के विषय में सबसे कम उपयुक्त है?", opts: ["ये बच्चों की गणितीय निर्दर्शन की क्षमताओं को विकसित करने में सहायता कर सकती हैं।", "इनको हल करते समय बच्चे सही उत्तर प्राप्त करने पर ध्यान केंद्रित करने लगते हैं।", "इन्हें कक्षा में हुए हाल ही के अनुभवों जैसे क्षेत्र-भ्रमण, कला, विज्ञान या सामाजिक अध्ययन की कक्षाओं में चर्चा के द्वारा व्युत्पन्न किया जा सकता है।", "ये बच्चों के जीवन से करीब से संबंधित होती हैं।"], ans: 2, sol: "संदर्भात्मक समस्याओं में केवल सही उत्तर पर ध्यान केंद्रित करना उपयुक्त नहीं।" },
-    ];
-
-    for (let i = 33; i <= 116; i++) {
-        questionsData.push({
-            q: `प्रश्न ${i}: गणित शिक्षाशास्त्र से संबंधित बहुविकल्पीय प्रश्न (विस्तृत समाधान उपलब्ध है)।`,
-            opts: ["विकल्प A", "विकल्प B", "विकल्प C", "विकल्प D"],
-            ans: 1,
-            sol: "यह एक नमूना समाधान है। शिक्षक पैनल में विस्तृत समाधान देखें।"
-        });
-    }
-
-    // ======================= STORAGE =======================
-    const STORAGE_KEY = 'mathPedagogyTestState_v1';
-
-    // ======================= STATE =======================
-    let currentQuestionIndex = 0;
-    let userAnswers = new Array(questionsData.length).fill(null);
-    let isTestActive = false;
-    let resumeBadgeTimer = null;
-
-    // ======================= DOM =======================
-    const screenStart = document.getElementById('screenStart');
-    const screenTest = document.getElementById('screenTest');
-    const screenResult = document.getElementById('screenResult');
-    const screenTeacher = document.getElementById('screenTeacher');
-    const startTestBtn = document.getElementById('startTestBtn');
-    const resumeTestBtn = document.getElementById('resumeTestBtn');
-    const discardResumeBtn = document.getElementById('discardResumeBtn');
-    const resumeCard = document.getElementById('resumeCard');
-    const resumeInfo = document.getElementById('resumeInfo');
-    const freshStartBox = document.getElementById('freshStartBox');
-    const teacherLoginTriggerWrap = document.getElementById('teacherLoginTriggerWrap');
-    const showTeacherLoginBtn = document.getElementById('showTeacherLoginBtn');
-    const showTeacherLoginBtn2 = document.getElementById('showTeacherLoginBtn2');
-    const teacherLoginBox = document.getElementById('teacherLoginBox');
-    const verifyPinBtn = document.getElementById('verifyPinBtn');
-    const teacherPinInput = document.getElementById('teacherPinInput');
-    const pinError = document.getElementById('pinError');
-    const questionText = document.getElementById('questionText');
-    const optionsContainer = document.getElementById('optionsContainer');
-    const qCounter = document.getElementById('qCounter');
-    const progressBadge = document.getElementById('progressBadge');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const finishTestBtn = document.getElementById('finishTestBtn');
-    const logoutTestBtn = document.getElementById('logoutTestBtn');
-    const scoreBig = document.getElementById('scoreBig');
-    const scoreLabel = document.getElementById('scoreLabel');
-    const backToStartFromResult = document.getElementById('backToStartFromResult');
-    const teacherSolutions = document.getElementById('teacherSolutions');
-    const backFromTeacher = document.getElementById('backFromTeacher');
-    const resumeBadge = document.getElementById('resumeBadge');
-    const saveIndicator = document.getElementById('saveIndicator');
-
-    // ======================= PERSISTENCE =======================
-    function showSaveToast() {
-        saveIndicator.classList.add('show');
-        clearTimeout(saveIndicator._timer);
-        saveIndicator._timer = setTimeout(() => saveIndicator.classList.remove('show'), 1400);
-    }
-
-    function saveProgress(silent = false) {
-        if (!isTestActive) return;
-        try {
-            const state = {
-                currentQuestionIndex,
-                userAnswers,
-                updatedAt: Date.now(),
-                isTestActive: true
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            if (!silent) showSaveToast();
-        } catch (e) { console.warn(e); }
-    }
-
-    function loadProgress() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return null;
-            const state = JSON.parse(raw);
-            if (!state || !Array.isArray(state.userAnswers) || typeof state.currentQuestionIndex !== 'number') return null;
-            if (state.userAnswers.length !== questionsData.length) return null;
-            return state;
-        } catch (e) { return null; }
-    }
-
-    function clearProgress() {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    }
-
-    // ======================= UI =======================
-    function showScreen(id) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-    }
-
-    /**
-     * Refreshes the start screen based on saved progress.
-     * - If saved progress exists: show resume card + teacher login trigger
-     * - Else: show fresh start buttons + teacher login trigger is hidden (teacher button inside freshStartBox)
-     */
-    function refreshStartScreen() {
-        const saved = loadProgress();
-        // Reset teacher login box
-        teacherLoginBox.classList.add('hidden');
-        pinError.textContent = '';
-        teacherPinInput.value = '';
-
-        if (saved) {
-            // Show resume card
-            resumeCard.classList.remove('hidden');
-            // Hide fresh start buttons
-            freshStartBox.classList.add('hidden');
-            // Show teacher login trigger (small button) below resume card
-            teacherLoginTriggerWrap.classList.remove('hidden');
-
-            // Populate resume info
-            const answered = saved.userAnswers.filter(a => a !== null).length;
-            const qNum = Math.min(saved.currentQuestionIndex + 1, questionsData.length);
-            const time = saved.updatedAt ? new Date(saved.updatedAt).toLocaleString('hi-IN') : '';
-            resumeInfo.innerHTML = `
-                📍 आप <strong>प्रश्न ${qNum}</strong> पर थे।<br>
-                ✅ कुल <strong>${answered}</strong> प्रश्नों के उत्तर दिए गए हैं।<br>
-                ${time ? `🕒 अंतिम सहेजा गया: <strong>${time}</strong>` : ''}
-            `;
-        } else {
-            // Hide resume card
-            resumeCard.classList.add('hidden');
-            // Show fresh start buttons
-            freshStartBox.classList.remove('hidden');
-            // Hide teacher login trigger (the button inside freshStartBox is used instead)
-            teacherLoginTriggerWrap.classList.add('hidden');
-        }
-    }
-
-    function renderQuestion() {
-        const q = questionsData[currentQuestionIndex];
-        questionText.textContent = q.q;
-        qCounter.textContent = `प्रश्न ${currentQuestionIndex + 1} / ${questionsData.length}`;
-        const answeredCount = userAnswers.filter(a => a !== null).length;
-        progressBadge.textContent = `उत्तर: ${answeredCount}`;
-
-        optionsContainer.innerHTML = '';
-        q.opts.forEach((opt, idx) => {
-            const div = document.createElement('div');
-            div.className = 'option-item';
-            if (userAnswers[currentQuestionIndex] === idx + 1) div.classList.add('selected');
-            div.innerHTML = `<span class="option-prefix">${idx + 1}.</span> <span>${opt}</span>`;
-            div.addEventListener('click', () => {
-                userAnswers[currentQuestionIndex] = idx + 1;
-                renderQuestion();
-                saveProgress();
-            });
-            optionsContainer.appendChild(div);
-        });
-
-        prevBtn.disabled = currentQuestionIndex === 0;
-        nextBtn.disabled = currentQuestionIndex === questionsData.length - 1;
-    }
-
-    function startTest(resume = false) {
-        if (resume) {
-            const saved = loadProgress();
-            if (saved) {
-                currentQuestionIndex = Math.min(saved.currentQuestionIndex, questionsData.length - 1);
-                userAnswers = saved.userAnswers.slice();
-                resumeBadge.classList.remove('hidden');
-                clearTimeout(resumeBadgeTimer);
-                resumeBadgeTimer = setTimeout(() => resumeBadge.classList.add('hidden'), 3500);
-            } else {
-                currentQuestionIndex = 0;
-                userAnswers = new Array(questionsData.length).fill(null);
-            }
-        } else {
-            currentQuestionIndex = 0;
-            userAnswers = new Array(questionsData.length).fill(null);
-            clearProgress();
-        }
-        isTestActive = true;
-        renderQuestion();
-        showScreen('screenTest');
-        saveProgress(true);
-    }
-
-    function finishTest() {
-        if (!isTestActive) return;
-        isTestActive = false;
-        const correctCount = userAnswers.reduce((acc, ans, idx) => {
-            return acc + (ans === questionsData[idx].ans ? 1 : 0);
-        }, 0);
-        scoreBig.textContent = correctCount;
-        scoreLabel.textContent = `/ ${questionsData.length}`;
-        clearProgress();
-        showScreen('screenResult');
-    }
-
-    function renderTeacherSolutions() {
-        teacherSolutions.innerHTML = '';
-        questionsData.forEach((q, idx) => {
-            const item = document.createElement('div');
-            item.className = 'solution-item';
-            item.innerHTML = `
-                <div class="solution-q">${idx + 1}. ${q.q}</div>
-                <div><strong>विकल्प:</strong> ${q.opts.map((o, i) => `${i+1}. ${o}`).join(' | ')}</div>
-                <div class="solution-ans">✅ सही उत्तर: ${q.ans}. ${q.opts[q.ans - 1]}</div>
-                <div class="solution-text">📘 ${q.sol}</div>
-            `;
-            teacherSolutions.appendChild(item);
-        });
-    }
-
-    // ======================= EVENTS =======================
-    startTestBtn.addEventListener('click', () => startTest(false));
-    resumeTestBtn.addEventListener('click', () => startTest(true));
-    discardResumeBtn.addEventListener('click', () => {
-        if (confirm('पुरानी प्रगति मिटाकर नया टेस्ट शुरू करें?')) {
-            clearProgress();
-            startTest(false);
-        }
-    });
-
-    // Both teacher login buttons
-    function toggleTeacherLogin() {
-        teacherLoginBox.classList.toggle('hidden');
-        if (!teacherLoginBox.classList.contains('hidden')) {
-            teacherPinInput.focus();
-            teacherLoginBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-    }
-    showTeacherLoginBtn.addEventListener('click', toggleTeacherLogin);
-    showTeacherLoginBtn2.addEventListener('click', toggleTeacherLogin);
-
-    verifyPinBtn.addEventListener('click', () => {
-        const pin = teacherPinInput.value.trim();
-        if (pin === '1234') {
-            pinError.textContent = '';
-            renderTeacherSolutions();
-            showScreen('screenTeacher');
-            teacherPinInput.value = '';
-            teacherLoginBox.classList.add('hidden');
-        } else {
-            pinError.textContent = 'गलत पिन! कृपया पुनः प्रयास करें।';
-        }
-    });
-
-    teacherPinInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') verifyPinBtn.click();
-    });
-
-    prevBtn.addEventListener('click', () => {
-        if (currentQuestionIndex > 0) {
-            currentQuestionIndex--;
-            renderQuestion();
-            saveProgress();
-        }
-    });
-
-    nextBtn.addEventListener('click', () => {
-        if (currentQuestionIndex < questionsData.length - 1) {
-            currentQuestionIndex++;
-            renderQuestion();
-            saveProgress();
-        }
-    });
-
-    finishTestBtn.addEventListener('click', () => {
-        if (!isTestActive) return;
-        const answered = userAnswers.filter(a => a !== null).length;
-        if (answered < questionsData.length) {
-            if (!confirm(`आपने ${answered}/${questionsData.length} प्रश्नों के उत्तर दिए हैं। क्या आप टेस्ट समाप्त करना चाहते हैं?`)) return;
-        }
-        finishTest();
-    });
-
-    logoutTestBtn.addEventListener('click', () => {
-        if (isTestActive) {
-            saveProgress(true);
-            if (!confirm('टेस्ट छोड़कर बाहर जाना चाहते हैं? आपकी प्रगति सुरक्षित रहेगी और आप बाद में वहीं से जारी रख सकते हैं।')) return;
-        }
-        isTestActive = false;
-        refreshStartScreen();
-        showScreen('screenStart');
-    });
-
-    backToStartFromResult.addEventListener('click', () => {
-        refreshStartScreen();
-        showScreen('screenStart');
-    });
-
-    backFromTeacher.addEventListener('click', () => {
-        refreshStartScreen();
-        showScreen('screenStart');
-    });
-
-    // ======================= AUTO-SAVE LIFE EVENTS =======================
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') saveProgress(true);
-    });
-
-    window.addEventListener('beforeunload', () => {
-        if (isTestActive) saveProgress(true);
-    });
-
-    window.addEventListener('offline', () => {
-        if (isTestActive) saveProgress(true);
-    });
-
-    if (navigator.getBattery) {
-        navigator.getBattery().then(battery => {
-            battery.addEventListener('levelchange', () => {
-                if (battery.level <= 0.15 && isTestActive) saveProgress(true);
-            });
-        }).catch(() => {});
-    }
-
-    setInterval(() => {
-        if (isTestActive) saveProgress(true);
-    }, 8000);
-
-    // ======================= INIT =======================
-    refreshStartScreen();
-    showScreen('screenStart');
-</script>
-</body>
-</html>
+        { q: "सुश्री राजलक्ष्मी स्थानीय मान की अवधारणा के शिक्षण के लिए विभिन्न ठोस वस्तुएँ (माचिस की तीलियाँ, बटन, बेस-10 ब्लॉक्स) लाती हैं। यह जोल्टन डीन्स के किस नियम का उपयोग है?", opts: ["बोधात्मक परिवर्तिता नियम", "गणितीय परिवर्तिता नियम", "गतिशील नियम", "दृश्यमापिता नियम"], ans: 1, sol: "बोधात्मक परिवर्तिता नियम: एक अवधारणा को विभिन्न ठोस सामग्री से समझाना।" },
+        { q: "गणित की कक्षा में विद्यार्थियों द्वारा की गई त्रुटियों के बारे में सबसे कम उपयुक्त कथन है ?", opts: ["वे दोहराई जा सकती हैं।", "वे नैदानिक परीक्षा द्वारा पहचानी जा सकती हैं।", "वे बार-बार हो सकती हैं यदि उनकी पहचान न की जाए।", "उनका वर्णन किया जा सकता है परन्तु विश्लेषण नहीं किया जा सकता।"], ans: 4, sol: "त्रुटियों का विश्लेषण भी किया जा सकता है; यह कथन गलत है।" },
+        { q: "निपुण भारत मिशन के अनुसार राज्य _____ वर्ष के अन्त तक ग्रेड III तक मूलभूत अंकज्ञान सुनिश्चित करेंगे।", opts: ["2029-30", "2026-27", "2027-28", "2024-25"], ans: 2, sol: "लक्ष्य 2026-27 तक ग्रेड III में मूलभूत अंकज्ञान।" },
+        { q: "गणित में कम्प्यूटेशनल कौशल को बढ़ाया जा सकता है।", opts: ["अवधारणाओं और क्रियाकलापों को स्पष्ट करके अधिक अभ्यास पर बल देने के द्वारा", "केवल कलन विधि का वर्णन करके", "क्रियाकलापों का संचालन करके", "अवधारणात्मक ज्ञान देने से"], ans: 1, sol: "स्पष्ट अवधारणा और अभ्यास से कम्प्यूटेशनल कौशल बढ़ता है।" },
+        { q: "प्राथमिक विद्यालयी स्तर पर गणित में आकलन का सबसे महत्वपूर्ण उद्देश्य है?", opts: ["भविष्य के गणितज्ञों को पहचानना", "शिक्षार्थी के बद्धि स्तर का निर्धारण करना", "अधिगम में रह गई कमियों का पता लगाना और शिक्षाशास्त्र में संशोधन करना", "माध्यमिक के लिए तैयार करना"], ans: 3, sol: "आकलन का मुख्य उद्देश्य अधिगम की कमियों को पहचानकर शिक्षण में सुधार है।" },
+        { q: "कौन-सी गतिविधि आँकड़ों के चार स्तरों (एकत्रित, संगठित, निरूपित, प्रतिपादित) को सबसे उपयुक्त दर्शाती है?", opts: ["पसंदीदा कार्टन का नाम लिखना", "स्कूल आने के साधन एकत्रित कर तुलना करना", "पसंदीदा खाने की सूची", "कैलेण्डर पर जन्म तिथि चिह्नित करना"], ans: 2, sol: "यह विकल्प सभी चारों स्तरों को दर्शाता है।" },
+        { q: "ग्रेड 5 के लिए सृजनात्मक चिंतन पर आधारित कार्य है ?", opts: ["415 + 237 जोड़ें", "सूत्र से आयत का क्षेत्रफल", "आयत जिसकी लम्बाई चौड़ाई से आधी है, क्षेत्रफल ज्ञात करें", "7 का पहाड़ा"], ans: 3, sol: "चरों के बीच संबंध स्थापित करना सृजनात्मक चिंतन है।" },
+        { q: "मूलभूत स्तर पर अधिगम प्रतिफलों के लिए सबसे कम उपयुक्त है?", opts: ["मुख्य रूप से योगात्मक आकलन", "स्पष्ट और मापने योग्य प्रतिफल", "दैनिक जीवन से गतिविधियाँ", "प्रवीणता स्तर पर अगले स्तर पर बढ़ना"], ans: 1, sol: "केवल योगात्मक आकलन उपयुक्त नहीं; सतत आकलन आवश्यक।" },
+        { q: "प्राथमिक कक्षाओं के गणित पाठ्यक्रम के बारे में सबसे कम उपयुक्त कथन है ?", opts: ["आनन्ददायक और स्थिर होना चाहिए", "सम्बन्ध बनाने में मदद करे", "संबंधपरक समझ बढ़ाए", "गतिशील और सुसंगत हो"], ans: 1, sol: "पाठ्यक्रम 'स्थिर' नहीं बल्कि गतिशील होना चाहिए।" },
+        { q: "कौन-सा वास्तविक जीवन उदाहरण 'भाग को समभागी संरचना' दर्शाता है?", opts: ["50 का 10 समूहों में विभाजन", "5 पैकेट में 10 बिस्किट", "60 टॉफी मित्रों में बाँटना", "30 विद्यार्थियों के 5 बराबर समूह"], ans: 4, sol: "30 को 5 बराबर समूहों में बाँटना समभागी संरचना है।" },
+        { q: "मोहन आयताकार कागज़ को मोड़कर वर्ग बनाता है। वैन हीले के किस स्तर पर है?", opts: ["स्तर 1 (विश्लेषण)", "स्तर 0 (दृश्यीकरण)", "स्तर 3 (निगमन)", "स्तर 2 (संबंध)"], ans: 2, sol: "स्तर 0 में बच्चा आकृतियों को समग्र रूप से देखता है।" },
+        { q: "किस भारतीय गणितज्ञ का कार्य 'गेम थ्योरी' से संबंधित है ?", opts: ["ब्रह्मगुप्त", "आर्यभट्ट", "महावीर", "रामानुजन"], ans: 4, sol: "रामानुजन के कुछ कार्य गेम थ्योरी से संबंधित माने जाते हैं।" },
+        { q: "25 गाड़ियों की कीमत: 10→500, 20→1000, 5→250, कुल 1250। कौन-सा ह्यूरिस्टिक्स उपयोग हुआ?", opts: ["अपघटन और साहचर्य", "क्रमविनिमेय", "अपघटन और पुनरावती समूहीकरण", "साहचर्य नियम"], ans: 3, sol: "25 = 10+10+5 में अपघटित कर पुनरावृत्ति समूहीकरण।" },
+        { q: "'प्रत्येक अभाज्य संख्या के केवल दो गुणनखंड होते हैं' सिद्ध करने की सर्वोत्तम विधि?", opts: ["निगमनात्मक", "संश्लेषण", "आगमनात्मक", "विश्लेषण"], ans: 3, sol: "अनेक उदाहरणों से सामान्य नियम निकालना आगमनात्मक विधि है।" },
+        { q: "MAB (मल्टी-बेस अंकगणित ब्लॉक) का आविष्कार किसने किया?", opts: ["जोल्टन डीन्स", "वैन हील", "हंस फॉयडेंथल", "मैग्डलीन लैम्पर्ट"], ans: 1, sol: "MAB ब्लॉक्स जोल्टन डीन्स द्वारा विकसित।" },
+        { q: "604 - 86 = 524 (विद्यार्थी उत्तर)। समस्या क्या है?", opts: ["योग की कलनविध
